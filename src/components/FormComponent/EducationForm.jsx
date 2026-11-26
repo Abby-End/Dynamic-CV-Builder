@@ -1,4 +1,4 @@
-
+{/* To display the input form section and Add button*/}
 function EducationForm () {
     return(
         <>

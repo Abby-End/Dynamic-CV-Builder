@@ -2,7 +2,7 @@
 
 export function createInitialCV() {
     return {
-        Personal: {
+        personal: {
             name: "",
             email: "",
             phone: "",

@@ -2,9 +2,10 @@
 function InputField({ label, name, type, value, onChange}) {
 
     return(
-        <label>
+        <label htmlFor={name}>
             {label}
             <input
+                id={name}
                 type={type}
                 name={name}
                 value={value}
@@ -13,3 +14,5 @@ function InputField({ label, name, type, value, onChange}) {
         </label>
     );
 }
+
+export default InputField;

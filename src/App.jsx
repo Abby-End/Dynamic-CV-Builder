@@ -20,9 +20,11 @@ function App() {
     <div className="app-container">
       <FormPanel 
         personalData={cvData.personal}
-        onPersonalChange={handlePersoanlChange}
+        onPersonalChange={handlePersonalChange}
       />
-      <CVPreview />
+      <CVPreview 
+        cvData = {cvData}
+      />
     </div>
   );
 

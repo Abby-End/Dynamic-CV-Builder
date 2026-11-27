@@ -8,6 +8,9 @@ function CVPreview ({ cvData }) {
                 <p>{cvData.personal.email}</p>
                 <p>{cvData.personal.phone}</p>
                 <p>{cvData.personal.location}</p>
+                <p>{cvData.personal.linked}</p>
+                <p>{cvData.personal.github}</p>
+
             </div>
         </div>
     );

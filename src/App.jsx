@@ -16,7 +16,7 @@ function App() {
     }));
 
   }
-
+{/* ---------------------------------------------------------------------------------------*/}
   {/*A function that creates a new education entry */}
   function createEducationEntry () {
     return{
@@ -62,7 +62,9 @@ function App() {
       education: prev.education.filter((e) => e.id !== id),
     }));
   }
-   
+ {/* ---------------------------------------------------------------------------------------*/}
+ 
+ 
   return (
 
     <div className="app-container">
@@ -75,6 +77,7 @@ function App() {
         educationData={cvData.education}
         onAddEducation={handleAddEducation}
         onEducationChange={handleEducationChange}
+        onRemoveEducation={handleRemoveEducation}
       />
       <CVPreview 
         cvData = {cvData}

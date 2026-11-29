@@ -3,6 +3,7 @@ import EducationForm from "./EducationForm";
 import ExperienceForm from "./ExperienceForm";
 import SkillsForm from "./SkillsForm";
 
+
 {/*recieve props fron App.jsx */ }
 function FormPanel({ 
     personalData, 
@@ -17,7 +18,8 @@ function FormPanel({
     onRemoveExperience,
     skillData,
     onAddSkill,
-    onRemoveSkill
+    onRemoveSkill,
+    loadData
  }) {
 
     return (
@@ -51,6 +53,13 @@ function FormPanel({
                 onAddSkill={onAddSkill}
                 onRemoveSkill={onRemoveSkill}
             />
+
+           
+            {/*load button */}
+            <button type="button" onClick={loadData}>
+                Load example
+            </button>
+
         </div>
     );
 }

@@ -2,11 +2,17 @@ import { useState } from "react";
 import FormPanel from "./components/FormComponent/FormPanel";
 import CVPreview from "./components/CVComponent/CVPreview";
 import { createInitialCV } from "./data/initialCV";
+import { createExampleCV } from "./data/exampleCV";
 import "./App.css";
 
 function App() {
   const [cvData, setCvData] = useState(createInitialCV());
 
+  //----------------------------------------load example CV data------------------------------------------------------
+
+  function handleLoadExample() {
+    setCvData(createExampleCV());
+  }
  //---------------------------------------personal------------------------------------------------
   function handlePersonalChange(e) {
     const { name, value } = e.target;
@@ -158,7 +164,9 @@ function App() {
         onAddSkill={handleAddSkill}
         onRemoveSkill={handleRemoveSkill}
 
-
+        // To load example data
+        loadData={handleLoadExample}
+        
       />
       <CVPreview
         cvData={cvData}

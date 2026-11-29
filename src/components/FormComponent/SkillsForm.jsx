@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function SkillsForm ({
+function SkillsForm({
     skillData,
     onAddSkill,
     onRemoveSkill
@@ -8,35 +8,56 @@ function SkillsForm ({
 
     const [skill, setSkill] = useState("");
 
+    //handle adding a skill
+    function handleSubmit(e) {
+        e.preventDefault();
+
+        const trimmedSkill = skill.trim();
+
+        if (trimmedSkill === "") return;
+
+        onAddSkill(trimmedSkill);
+        setSkill("");
+    }
+
     return (
         <>
             <div className="skill-form">
                 <h2>Skills Form</h2>
+                <form onSubmit={handleSubmit}>
+                    <label>Skills</label>
+                    <input
+                        type="text"
+                        value={skill}
+                        onChange={(e) => setSkill(e.target.value)}
+                        placeholder="Enter a skill"
+                    />
 
-                <label>Skills</label>
-                <input
-                    type="text"
-                    value={skill}
-                    onChange={(e) => setSkill(e.target.value)}
-                />
+                    {/*add button */}
+                    <button
+                        type="button"
+                        onClick={() => onAddSkill(skill)}
+                    >
+                        Add skill
+                    </button>
+                </form>
 
-                {/*add button */}
-                <button
-                    type="button"
-                    onClick={() => onAddSkill(skill)}
-                >
-                    Add skill
-                </button>
-                {/* remove button*/}
-                <button
-                    type="button"
-                    onClick={() => onRemoveSkill(skill)}
-                >
-                    Remove Skill
-                </button>
+                {/* Display added skills*/}
+                <div className="skill-list" >
+                    {skillData.map((item, index) => (
+                        <div className="skill-item" key={index}>
+                            <span>{item}</span>
+
+                            <button
+                                type="button"
+                                onClick={() => onRemoveSkill(index)}
+                            >
+                                Remove
+                            </button>
+                        </div>
+                    ))}
+                </div>
             </div>
-            
-            
         </>
     );
 }

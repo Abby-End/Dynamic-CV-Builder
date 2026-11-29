@@ -148,10 +148,10 @@ function App() {
   }
 
   //handle removing an entry
-  function handleRemoveSkill(skills) {
+  function handleRemoveSkill(index) {
     setCvData((prev) => ({
       ...prev,
-      skills: prev.skills.filter((entry) => entry !== skills),
+      skills: prev.skills.filter((entry, i) => i !== index),
     }));
   }
 

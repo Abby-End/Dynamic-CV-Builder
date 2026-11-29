@@ -205,17 +205,17 @@ function App() {
       />
 
       {/*preview button*/}
-      <button type="button" onClick={handlePreview}>
+      <button className="action-button" type="button" onClick={handlePreview}>
         {isPreview ? "Back to Edit" : "Preview CV"}
       </button>
 
       {/* clear all button*/}
-      <button type="button" onClick={handleClearAll}>
+      <button  className="remove-button" type="button" onClick={handleClearAll}>
         Clear All
       </button>
 
       {/*Download button */}
-      <button type="button" onClick={handleDownloadPDF}>
+      <button className="action-button" type="button" onClick={handleDownloadPDF}>
         Download PDF
       </button>
     </div>

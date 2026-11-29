@@ -7,8 +7,8 @@ function ExperienceForm ({
     onRemoveExperience
 }) {
     return(
-        <>
-            <h2>Experience Form</h2>
+        <section className="experience-form">
+            <h2>Experience</h2>
             {experienceData.map((entry) => (
                 <ExperienceEntry
                     key={entry.id}
@@ -18,11 +18,12 @@ function ExperienceForm ({
                 />
             ))}
 
-            <button type="button" onClick={onAddExperience}>
+            <button className="add-button"
+                type="button" onClick={onAddExperience}>
                 + Add Experience
             </button>
         
-        </>
+        </section>
     );
 }
 

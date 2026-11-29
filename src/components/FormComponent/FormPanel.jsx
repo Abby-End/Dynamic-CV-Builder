@@ -56,7 +56,7 @@ function FormPanel({
 
            
             {/*load button */}
-            <button type="button" onClick={loadData}>
+            <button className="action-button" type="button" onClick={loadData}>
                 Load example
             </button>
 

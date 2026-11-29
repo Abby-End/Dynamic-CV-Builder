@@ -23,7 +23,7 @@ function SkillsForm({
     return (
         <>
             <div className="skill-form">
-                <h2>Skills Form</h2>
+                <h2>Skills</h2>
                 <form onSubmit={handleSubmit}>
                     <label>Skills</label>
                     <input
@@ -35,10 +35,10 @@ function SkillsForm({
 
                     {/*add button */}
                     <button
-                        type="button"
-                        onClick={() => onAddSkill(skill)}
+                        className="add-button"
+                        type="submit"
                     >
-                        Add skill
+                        + Add skill
                     </button>
                 </form>
 
@@ -49,10 +49,11 @@ function SkillsForm({
                             <span>{item}</span>
 
                             <button
+                                className="remove-button"
                                 type="button"
                                 onClick={() => onRemoveSkill(index)}
                             >
-                                Remove
+                                x
                             </button>
                         </div>
                     ))}

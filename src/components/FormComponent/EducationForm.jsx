@@ -6,8 +6,8 @@ function EducationForm ({
     onEducationChange,
     onRemoveEducation}) {
     return(
-        <>
-            <h2>Educatiom Form</h2>
+        <section className = "education-form">
+            <h2>Education</h2>
             {educationData.map((entry) =>(
                 <EducationEntry
                     key={entry.id}
@@ -17,10 +17,10 @@ function EducationForm ({
                 />
             ))}
 
-            <button type ="button" onClick={onAddEducation}>
+            <button className="add-button" type ="button" onClick={onAddEducation}>
                 + Add Education
             </button>
-        </>
+        </section>
     );
 }
 

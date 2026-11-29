@@ -17,6 +17,7 @@ function PersonalForm({ personalData, onPersonalChange }) {
             {fields.map((field) => (
                 <InputField
                     key={field.name}
+                    id={`personal-${field.name}`}
                     label={field.label}
                     name={field.name}
                     type={field.type}

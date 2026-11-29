@@ -1,4 +1,5 @@
 
+/*------------------------------------------ App Layout ------------------------------------------*/
 
 .app-container {
   display: grid;
@@ -8,7 +9,6 @@
   min-height: 100vh;
   padding: 32px;
   background: var(--bg);
-
 }
 
 .form-panel {
@@ -28,20 +28,79 @@
   box-shadow: var(--shadow);
 }
 
+
+/*------------------------------------------ Social Links ----------------------------------------*/
+
 .social-links {
-    display: flex;
-    gap: 16px;
-    margin-top: 8px;
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
 }
 
-/*------------------------------------------input field styling---------------------------------------*/
-/* Input field container */
+
+/*--------------------------------------------- Buttons ------------------------------------------*/
+
+/* Base style for all buttons */
+button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Add buttons */
+.add-button {
+  background: #9274bd;
+  color: white;
+}
+
+.add-button:hover {
+  background: #7d5fa9;
+}
+
+/* Remove buttons */
+.remove-button {
+  background: #f8e9ed;
+  color: #a34e63;
+}
+
+.remove-button:hover {
+  background: #f2d8df;
+}
+
+/* Main application actions */
+.action-button {
+  background: #76618f;
+  color: white;
+}
+
+.action-button:hover {
+  background: #624d7a;
+}
+
+
+/*------------------------------------------ Input Fields ----------------------------------------*/
+
 .input-field {
   position: relative;
+  min-width: 0;
   margin: 18px 0;
 }
 
-/* Floating label */
+/* Floating labels */
 .input-field label {
   position: absolute;
   top: -9px;
@@ -54,8 +113,9 @@
   z-index: 1;
 }
 
-/* Input box */
-.input-field input {
+/* Inputs and textareas */
+.input-field input,
+.input-field textarea {
   width: 100%;
   padding: 12px 14px;
   border: 1.5px solid #d8cce8;
@@ -63,11 +123,19 @@
   background: white;
   color: #514b5b;
   outline: none;
+  font: inherit;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-/* Focus effect */
-.input-field:focus-within input {
+/* Textarea */
+.input-field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Focus effects */
+.input-field:focus-within input,
+.input-field:focus-within textarea {
   border-color: #9274bd;
   box-shadow: 0 0 0 3px rgba(146, 116, 189, 0.12);
 }
@@ -77,10 +145,188 @@
 }
 
 
-/* Responsive layout */
+/*------------------------------------------ Education Section -----------------------------------*/
+
+.education-form {
+  margin-top: 28px;
+}
+
+.education-form h2 {
+  margin-bottom: 16px;
+}
+
+/* Individual education cards */
+.education-entry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  background: #f7f3fb;
+  border: 1px solid #e8def2;
+  border-radius: 14px;
+}
+
+.education-entry h3 {
+  grid-column: 1 / -1;
+  margin-bottom: 4px;
+  font-size: 1rem;
+  color: #76658d;
+}
+
+/* Floating labels inside education cards */
+.education-entry .input-field label {
+  background: #f7f3fb;
+}
+
+
+/*------------------------------------------ Experience Section ----------------------------------*/
+
+.experience-form {
+  margin-top: 28px;
+}
+
+.experience-form h2 {
+  margin-bottom: 16px;
+}
+
+/* Individual experience cards */
+.experience-entry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  background: #f7f3fb;
+  border: 1px solid #e8def2;
+  border-radius: 14px;
+}
+
+.experience-entry h3 {
+  grid-column: 1 / -1;
+  margin-bottom: 4px;
+  font-size: 1rem;
+  color: #76658d;
+}
+
+/* Full-width description */
+.experience-entry .full-width {
+  grid-column: 1 / -1;
+}
+
+/* Floating labels inside experience cards */
+.experience-entry .input-field label {
+  background: #f7f3fb;
+}
+
+
+/*------------------------------------------ Skills Section --------------------------------------*/
+
+.skill-form {
+  margin-top: 28px;
+}
+
+.skill-form h2 {
+  margin-bottom: 16px;
+}
+
+/* Skills input form */
+.skill-form form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.skill-form form label {
+  color: #76658d;
+  font-size: 14px;
+}
+
+.skill-form form input {
+  flex: 1;
+  min-width: 150px;
+  padding: 11px 14px;
+  border: 1.5px solid #d8cce8;
+  border-radius: 9px;
+  outline: none;
+}
+
+.skill-form form input:focus {
+  border-color: #9274bd;
+  box-shadow: 0 0 0 3px rgba(146, 116, 189, 0.12);
+}
+
+/* Horizontal skill tags */
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  margin-bottom: 18px;
+}
+
+.skill-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 14px;
+  background: #f0eafa;
+  border: 1px solid #e3d8f0;
+  border-radius: 30px;
+  color: #655080;
+  font-size: 14px;
+}
+
+/* Small remove button inside skill tags */
+.skill-item .remove-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  padding: 0;
+  border-radius: 50%;
+  background: #e5d9f2;
+  color: #76558f;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.skill-item .remove-button:hover {
+  background: #d8c6e9;
+}
+
+
+/*------------------------------------------ Responsive Layout -----------------------------------*/
+
+/* Tablets and smaller screens */
 @media (max-width: 900px) {
   .app-container {
     grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 550px) {
+  .education-entry,
+  .experience-entry {
+    grid-template-columns: 1fr;
+  }
+
+  .education-entry h3,
+  .experience-entry h3,
+  .experience-entry .full-width {
+    grid-column: 1;
+  }
+
+  .app-container {
+    padding: 12px;
+  }
+
+  .form-panel,
+  .cv-preview {
     padding: 20px;
   }
 }

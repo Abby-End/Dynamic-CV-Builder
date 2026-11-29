@@ -6,7 +6,7 @@ export function createExampleCV() {
             phone: "0912345678",
             location: "Addis Ababa, Ethiopia",
             linkedin: "https://linkedin.com/in/almazdenku",
-            github: "https://github.com/alexmorgan",
+            github: "https://github.com/almazdenku",
         },
 
         education: [

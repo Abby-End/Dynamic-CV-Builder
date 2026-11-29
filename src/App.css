@@ -298,6 +298,195 @@ button:disabled {
 }
 
 
+
+/*------------------------------------------ CV PREVIEW ------------------------------------------*/
+
+/* Printable resume */
+.cv-preview {
+    background: #ffffff;
+    color: #333333;
+    padding: 48px;
+    min-height: 800px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/*------------------------------------------ CV Header -------------------------------------------*/
+
+.cv-header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #333333;
+    margin-bottom: 24px;
+}
+
+.cv-header h1 {
+    color: #222222;
+    font-size: 30px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.cv-contact {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    color: #555555;
+    font-size: 12px;
+}
+
+.cv-contact span:not(:last-child)::after {
+    content: "|";
+    margin-left: 12px;
+    color: #999999;
+}
+
+.cv-header .social-links {
+    justify-content: center;
+    gap: 14px;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.cv-header a {
+    color: #42658a;
+    text-decoration: none;
+}
+
+.cv-header a:hover {
+    text-decoration: underline;
+}
+
+
+/*------------------------------------------ CV Sections -----------------------------------------*/
+
+.cv-section {
+    margin-bottom: 24px;
+}
+
+.cv-section h3 {
+    color: #292929;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #bdbdbd;
+}
+
+/* Individual education and experience entries */
+.cv-entry {
+    margin-bottom: 16px;
+}
+
+.cv-entry-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.cv-entry h4 {
+    color: #292929;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.cv-date {
+    color: #555555;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.cv-subtitle {
+    color: #555555;
+    font-size: 13px;
+    font-style: italic;
+    margin: 3px 0;
+}
+
+.cv-description {
+    color: #444444;
+    font-size: 13px;
+    margin-top: 6px;
+    white-space: pre-line;
+}
+
+
+/*------------------------------------------ CV Skills -------------------------------------------*/
+
+.cv-skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding-left: 20px;
+    margin: 0;
+}
+
+.cv-skills-list li {
+    color: #444444;
+    font-size: 13px;
+}
+
+
+/*------------------------------------------ CV Responsive ---------------------------------------*/
+
+@media (max-width: 550px) {
+    .cv-preview {
+        padding: 24px;
+    }
+
+    .cv-header h1 {
+        font-size: 24px;
+    }
+
+    .cv-entry-heading {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .cv-date {
+        white-space: normal;
+    }
+}
+
+
+/*------------------------------------------ App Footer ------------------------------------------*/
+
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 32px;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    color: #76658d;
+    font-size: 13px;
+}
+
+.app-footer p {
+    margin: 0;
+}
+
+@media (max-width: 550px) {
+    .app-footer {
+        flex-direction: column;
+        gap: 6px;
+        padding: 16px;
+        text-align: center;
+    }
+}
+
 /*------------------------------------------ Responsive Layout -----------------------------------*/
 
 /* Tablets and smaller screens */
@@ -329,4 +518,20 @@ button:disabled {
   .cv-preview {
     padding: 20px;
   }
+}
+
+/*------------------------------------------ PDF / Print -----------------------------------------*/
+
+@media print {
+    .cv-preview {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        min-height: auto;
+    }
+
+    .cv-header a {
+        color: #333333;
+    }
 }

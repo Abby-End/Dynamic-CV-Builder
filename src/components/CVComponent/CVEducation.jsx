@@ -1,27 +1,30 @@
 
-function CVEducation ({data}) {
-    // Only display education entries that contain information
-    const filledEducation = data.filter((entry) =>
-        Object.values(entry).some(
-            (value) => value !== "" && value !== entry.id
-        )
+function CVEducation({ data }) {
+    const entries = data.filter(entry =>
+        entry.school || entry.degree || entry.field || entry.from || entry.to
     );
-    return(
-        <>
-            {filledEducation.length > 0 && (
-                <section>
-                    <h3>Education</h3>
 
-                    {filledEducation.map((entry) => (
-                        <div key={entry.id}>
-                            <h4>{entry.school}</h4>
-                            <p>{entry.degree} {entry.field}</p>
-                            <p>{entry.from} - {entry.to}</p>
-                        </div>
-                    ))}
-                </section>
-            )}
-        </>
+    if (entries.length === 0) return null;
+
+    return (
+        <section className="cv-section">
+            <h3>Education</h3>
+
+            {entries.map(entry => (
+                <div className="cv-entry" key={entry.id}>
+                    <div className="cv-entry-heading">
+                        <h4>{entry.school}</h4>
+                        <span className="cv-date">
+                            {entry.from} {entry.to && `- ${entry.to}`}
+                        </span>
+                    </div>
+
+                    <p className="cv-subtitle">
+                        {[entry.degree, entry.field].filter(Boolean).join(" in ")}
+                    </p>
+                </div>
+            ))}
+        </section>
     );
 }
 

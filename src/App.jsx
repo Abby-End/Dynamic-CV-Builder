@@ -157,7 +157,7 @@ function App() {
 
 
   //------------------------------------Download handler----------------------------------
-  function handleDownloadPDF () {
+  function handleDownloadPDF() {
     const element = cvRef.current;
 
     html2pdf()
@@ -204,13 +204,14 @@ function App() {
         cvRef={cvRef}
       />
 
+
       {/*preview button*/}
       <button className="action-button" type="button" onClick={handlePreview}>
         {isPreview ? "Back to Edit" : "Preview CV"}
       </button>
 
       {/* clear all button*/}
-      <button  className="remove-button" type="button" onClick={handleClearAll}>
+      <button className="remove-button" type="button" onClick={handleClearAll}>
         Clear All
       </button>
 
@@ -218,6 +219,11 @@ function App() {
       <button className="action-button" type="button" onClick={handleDownloadPDF}>
         Download PDF
       </button>
+
+      <footer className="app-footer">
+        <p>Made with ☕ and React</p>
+        <p>© 2026 CV Builder</p>
+      </footer>
     </div>
   );
 

@@ -1,18 +1,16 @@
 function CVSkills({ data }) {
-    return (
-        <>
-            {data.length > 0 && (
-                <section>
-                    <h3>Skills</h3>
+    if (data.length === 0) return null;
 
-                    <ul>
-                        {data.map((skill, index) => (
-                            <li key={index}>{skill}</li>
-                        ))}
-                    </ul>
-                </section>
-            )}
-        </>
+    return (
+        <section className="cv-section">
+            <h3>Skills</h3>
+
+            <ul className="cv-skills-list">
+                {data.map((skill, index) => (
+                    <li key={index}>{skill}</li>
+                ))}
+            </ul>
+        </section>
     );
 }
 

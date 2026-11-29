@@ -1,9 +1,9 @@
 
-function EducationEntry( 
-    educationData,
-    onAddEducation,
-    onEductionChange,
-    onRmoveEducation) {
+function EducationEntry({
+    education,
+    onEducationChange,
+    onRemoveEducation
+}) {
     return (
         <div className="education-entry">
 

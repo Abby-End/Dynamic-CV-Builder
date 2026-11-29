@@ -11,12 +11,23 @@ export function createInitialCV() {
             github: "",
         },
 
-        education: [],
+        education: [
+            { id: 1, school: "", degree: "", field: "", from: "", to: "" }
+        ],
 
-        experience: [],
+        experience: [
+            {
+                id: 1,
+                company: "",
+                position: "",
+                from: "",
+                to: "",
+                description: "",
+            }
+        ],
 
         skills: [],
-        
+
 
 
     };

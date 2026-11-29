@@ -1,17 +1,18 @@
 
-function InputField({ label, name, type, value, onChange}) {
+function InputField({ label, name, type, value, onChange }) {
 
-    return(
-        <label htmlFor={name}>
-            {label}
+    return (
+        <div className="input-field">
+            <label htmlFor={name}> {label} </label>
             <input
-                id={name}
-                type={type}
-                name={name}
-                value={value}
-                onChange={onChange}
+                    id={name}
+                    type={type}
+                    name={name}
+                    value={value}
+                    onChange={onChange}
             />
-        </label>
+        </div>
+     
     );
 }
 

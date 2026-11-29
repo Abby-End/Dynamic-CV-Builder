@@ -8,12 +8,21 @@ import "./App.css";
 function App() {
   const [cvData, setCvData] = useState(createInitialCV());
 
+  //----------------------------------------Preview-----------------------------------------------------
+  //For the preview, flase mean we are in editing
+  const [isPreview, setIsPreview] = useState(false);
+
+  //preview toggle
+  function handlePreview() {
+    setIsPreview((prev) => !prev); //if prev is false, it becomes true
+  }
+
   //----------------------------------------load example CV data------------------------------------------------------
 
   function handleLoadExample() {
     setCvData(createExampleCV());
   }
- //---------------------------------------personal------------------------------------------------
+  //---------------------------------------personal------------------------------------------------
   function handlePersonalChange(e) {
     const { name, value } = e.target;
 
@@ -118,7 +127,7 @@ function App() {
   }
 
 
-    //-------------------------------------------Skills--------------------------------------------
+  //-------------------------------------------Skills--------------------------------------------
 
   //handle adding an entry
   function handleAddSkill(skill) {
@@ -142,35 +151,45 @@ function App() {
   return (
 
     <div className="app-container">
-      <FormPanel
-        // for the personal information section
-        personalData={cvData.personal}
-        onPersonalChange={handlePersonalChange}
 
-        //for the education section
-        educationData={cvData.education}
-        onAddEducation={handleAddEducation}
-        onEducationChange={handleEducationChange}
-        onRemoveEducation={handleRemoveEducation}
+      {!isPreview && (
+        <FormPanel
+          // for the personal information section
+          personalData={cvData.personal}
+          onPersonalChange={handlePersonalChange}
 
-        //for the experience
-        experienceData={cvData.experience}
-        onAddExperience={handleAddExperience}
-        onExperienceChange={handleExperienceChange}
-        onRemoveExperience={handleRemoveExperience}
+          //for the education section
+          educationData={cvData.education}
+          onAddEducation={handleAddEducation}
+          onEducationChange={handleEducationChange}
+          onRemoveEducation={handleRemoveEducation}
 
-        //for the skill
-        skillData={cvData.skills}
-        onAddSkill={handleAddSkill}
-        onRemoveSkill={handleRemoveSkill}
+          //for the experience
+          experienceData={cvData.experience}
+          onAddExperience={handleAddExperience}
+          onExperienceChange={handleExperienceChange}
+          onRemoveExperience={handleRemoveExperience}
 
-        // To load example data
-        loadData={handleLoadExample}
-        
-      />
+          //for the skill
+          skillData={cvData.skills}
+          onAddSkill={handleAddSkill}
+          onRemoveSkill={handleRemoveSkill}
+
+          // To load example data
+          loadData={handleLoadExample}
+
+        />
+      )}
+
+
       <CVPreview
         cvData={cvData}
       />
+
+      {/*preview*/}
+      <button type="button" onClick={handlePreview}>
+        {isPreview ? "Back to Edit" : "Preview CV"}
+      </button>
     </div>
   );
 

@@ -7,7 +7,7 @@ import "./App.css";
 function App() {
   const [cvData, setCvData] = useState(createInitialCV());
 
-
+ //---------------------------------------personal------------------------------------------------
   function handlePersonalChange(e) {
     const { name, value } = e.target;
 
@@ -16,13 +16,14 @@ function App() {
     }));
 
   }
-{/* ---------------------------------------------------------------------------------------*/}
-  {/*A function that creates a new education entry */}
-  function createEducationEntry () {
-    return{
+
+  //---------------------------------------Education------------------------------------------------
+  {/*A function that creates a new education entry */ }
+  function createEducationEntry() {
+    return {
       id: crypto.randomUUID(),
       school: "",
-      degree:"",
+      degree: "",
       field: "",
       from: "",
       to: "",
@@ -30,57 +31,137 @@ function App() {
   }
 
 
-  {/*Handlers for Education entry field */}
+  {/*Handlers for Education entry field */ }
 
-  {/* To add an entry*/}
+  {/* To add an entry*/ }
   function handleAddEducation() {
-    const newEntry  = createEducationEntry();
+    const newEntry = createEducationEntry();
 
     setCvData((prev) => ({
       ...prev,
       education: [...prev.education, newEntry],
     }));
-  } 
+  }
 
-  {/* To update an entry*/}
+  {/* To update an entry*/ }
   function handleEducationChange(id, e) {
     const { name, value } = e.target;
 
-    setCvData((prev) => ({...prev, 
-      education: prev.education.map((entry) => 
-      entry.id === id 
-      ? {...entry, [name]: value } 
-      : entry),
+    setCvData((prev) => ({
+      ...prev,
+      education: prev.education.map((entry) =>
+        entry.id === id
+          ? { ...entry, [name]: value }
+          : entry),
     }));
   }
 
-  {/* to remove an entry */}
+  {/* to remove an entry */ }
   function handleRemoveEducation(id) {
-    
+
     setCvData((prev) => ({
       ...prev,
       education: prev.education.filter((e) => e.id !== id),
     }));
   }
- {/* ---------------------------------------------------------------------------------------*/}
- 
- 
+
+  //------------------------------------------Experience---------------------------------------------
+  //To create a new expierence entry
+  function createExperienceEntry() {
+    return {
+      id: crypto.randomUUID(),
+      company: "",
+      position: "",
+      from: "",
+      to: "",
+      description: "",
+    };
+  }
+
+  //Handlers
+  //handle adding an entry
+  function handleAddExperience() {
+    const newEntry = createExperienceEntry();
+
+    setCvData((prev) => ({
+      ...prev,
+      experience: [...prev.experience, newEntry],
+    }));
+  }
+
+  //handle changes
+  function handleExperienceChange(id, e) {
+    const { name, value } = e.target;
+
+    setCvData((prev) => ({
+      ...prev,
+      experience: prev.experience.map((entry) =>
+        entry.id === id
+          ? { ...entry, [name]: value }
+          : entry
+      ),
+    }));
+  }
+
+  //handle removing an entry
+  function handleRemoveExperience(id) {
+    setCvData((prev) => ({
+      ...prev,
+      experience: prev.experience.filter((entry) => entry.id !== id),
+    }));
+  }
+
+
+    //-------------------------------------------Skills--------------------------------------------
+
+  //handle adding an entry
+  function handleAddSkill(skill) {
+    setCvData((prev) => ({
+      ...prev,
+      skills: [...prev.skills, skill],
+    }));
+  }
+
+  //handle removing an entry
+  function handleRemoveSkill(skills) {
+    setCvData((prev) => ({
+      ...prev,
+      skills: prev.skills.filter((entry) => entry !== skills),
+    }));
+  }
+
+
+
+
   return (
 
     <div className="app-container">
-      <FormPanel 
-      // for the personal information section
+      <FormPanel
+        // for the personal information section
         personalData={cvData.personal}
         onPersonalChange={handlePersonalChange}
 
-      //for the education section
+        //for the education section
         educationData={cvData.education}
         onAddEducation={handleAddEducation}
         onEducationChange={handleEducationChange}
         onRemoveEducation={handleRemoveEducation}
+
+        //for the experience
+        experienceData={cvData.experience}
+        onAddExperience={handleAddExperience}
+        onExperienceChange={handleExperienceChange}
+        onRemoveExperience={handleRemoveExperience}
+
+        //for the skill
+        skillData={cvData.skills}
+        onAddSkill={handleAddSkill}
+        onRemoveSkill={handleRemoveSkill}
+
+
       />
-      <CVPreview 
-        cvData = {cvData}
+      <CVPreview
+        cvData={cvData}
       />
     </div>
   );

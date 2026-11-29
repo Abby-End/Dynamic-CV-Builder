@@ -10,7 +10,15 @@ function FormPanel({
     educationData, 
     onAddEducation, 
     onEducationChange,
-    onRemoveEducation }) {
+    onRemoveEducation,
+    experienceData,
+    onAddExperience,
+    onExperienceChange,
+    onRemoveExperience,
+    skillData,
+    onAddSkill,
+    onRemoveSkill
+ }) {
 
     return (
         <div className="form-panel">
@@ -29,6 +37,20 @@ function FormPanel({
                 onRemoveEducation={onRemoveEducation}
             />
 
+            {/* render expeience form*/}
+            <ExperienceForm
+                experienceData={experienceData}
+                onAddExperience={onAddExperience}
+                onExperienceChange={onExperienceChange}
+                onRemoveExperience={onRemoveExperience}
+            />
+
+            {/* render skill form*/}
+            <SkillsForm 
+                skillData={skillData}
+                onAddSkill={onAddSkill}
+                onRemoveSkill={onRemoveSkill}
+            />
         </div>
     );
 }

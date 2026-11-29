@@ -1,8 +1,42 @@
+import { useState } from "react";
 
-function SkillsForm () {
+function SkillsForm ({
+    skillData,
+    onAddSkill,
+    onRemoveSkill
+}) {
+
+    const [skill, setSkill] = useState("");
+
     return (
         <>
-            <h2>Skills Form</h2>
+            <div className="skill-form">
+                <h2>Skills Form</h2>
+
+                <label>Skills</label>
+                <input
+                    type="text"
+                    value={skill}
+                    onChange={(e) => setSkill(e.target.value)}
+                />
+
+                {/*add button */}
+                <button
+                    type="button"
+                    onClick={() => onAddSkill(skill)}
+                >
+                    Add skill
+                </button>
+                {/* remove button*/}
+                <button
+                    type="button"
+                    onClick={() => onRemoveSkill(skill)}
+                >
+                    Remove Skill
+                </button>
+            </div>
+            
+            
         </>
     );
 }

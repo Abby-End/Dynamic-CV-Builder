@@ -1,6 +1,5 @@
 import InputField from "./InputField";
 
-
 function PersonalForm({ personalData, onPersonalChange }) {
 
     const fields = [
@@ -8,8 +7,8 @@ function PersonalForm({ personalData, onPersonalChange }) {
         { label: "Email", name: "email", type: "email" },
         { label: "Phone", name: "phone", type: "tel" },
         { label: "Location", name: "location", type: "text" },
-        { label: "LinkedIn", name: "linkedin", type: "url" },
-        { label: "GitHub", name: "github", type: "url" },
+        { label: "LinkedIn Username", name: "linkedin", type: "text" },
+        { label: "GitHub Username", name: "github", type: "text" },
     ];
     return (
         <>

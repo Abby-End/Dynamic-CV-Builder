@@ -1,12 +1,16 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import FormPanel from "./components/FormComponent/FormPanel";
 import CVPreview from "./components/CVComponent/CVPreview";
 import { createInitialCV } from "./data/initialCV";
 import { createExampleCV } from "./data/exampleCV";
+import html2pdf from "html2pdf.js";
 import "./App.css";
 
 function App() {
   const [cvData, setCvData] = useState(createInitialCV());
+
+  //--------------------------------------ref-----------------------------------
+  const cvRef = useRef(null);
 
   //----------------------------------------Preview-----------------------------------------------------
   //For the preview, flase mean we are in editing
@@ -22,6 +26,12 @@ function App() {
   function handleLoadExample() {
     setCvData(createExampleCV());
   }
+
+  //----------------------------------------Clear all------------------------------------------------------
+  function handleClearAll() {
+    setCvData(createInitialCV());
+  }
+
   //---------------------------------------personal------------------------------------------------
   function handlePersonalChange(e) {
     const { name, value } = e.target;
@@ -146,7 +156,14 @@ function App() {
   }
 
 
+  //------------------------------------Download handler----------------------------------
+  function handleDownloadPDF () {
+    const element = cvRef.current;
 
+    html2pdf()
+      .from(element)
+      .save("My-Cv.pdf");
+  }
 
   return (
 
@@ -184,11 +201,22 @@ function App() {
 
       <CVPreview
         cvData={cvData}
+        cvRef={cvRef}
       />
 
-      {/*preview*/}
+      {/*preview button*/}
       <button type="button" onClick={handlePreview}>
         {isPreview ? "Back to Edit" : "Preview CV"}
+      </button>
+
+      {/* clear all button*/}
+      <button type="button" onClick={handleClearAll}>
+        Clear All
+      </button>
+
+      {/*Download button */}
+      <button type="button" onClick={handleDownloadPDF}>
+        Download PDF
       </button>
     </div>
   );
